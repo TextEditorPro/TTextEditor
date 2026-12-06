@@ -1,0 +1,463 @@
+{
+  "Highlighter": {
+    "Sample": [
+      "# Hello, World! in Nix\r\n",
+      "\r\n",
+      "let\r\n",
+      "  greeting = \"Hello\";\r\n",
+      "  name = \"World\";\r\n",
+      "in\r\n",
+      "\"${greeting}, ${name}!\""
+    ],
+    "MainRules": {
+      "Attributes": {
+        "Element": "Editor"
+      },
+      "Delimiters": "!\"#$%&()*,./:;?@[\\]^`{|}~+<=>",
+      "Properties": {
+        "UseDelimitersForText": true
+      },
+      "CaseSensitive": true,
+      "SubRules": {
+        "Range": [
+          {
+            "Type": "BlockComment",
+            "Attributes": {
+              "Element": "Comment"
+            },
+            "TokenRange": {
+              "Open": "/*",
+              "Close": "*/"
+            }
+          },
+          {
+            "Type": "LineComment",
+            "Attributes": {
+              "Element": "Comment"
+            },
+            "Properties": {
+              "CloseOnEndOfLine": true
+            },
+            "TokenRange": {
+              "Open": "#"
+            }
+          },
+          {
+            "Type": "String",
+            "Attributes": {
+              "Element": "String"
+            },
+            "CaseSensitive": true,
+            "TokenRange": {
+              "Open": "\"",
+              "Close": "\""
+            },
+            "SubRules": {
+              "KeyList": [
+                {
+                  "Type": "Character",
+                  "Words": [
+                    "\\\"",
+                    "\\$",
+                    "\\\\",
+                    "\\n",
+                    "\\r",
+                    "\\t"
+                  ],
+                  "Attributes": {
+                    "Element": "Character"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "Type": "String",
+            "Attributes": {
+              "Element": "String"
+            },
+            "CaseSensitive": true,
+            "TokenRange": {
+              "Open": "''",
+              "OpenBreakType": "Any",
+              "Close": "''"
+            },
+            "SubRules": {
+              "KeyList": [
+                {
+                  "Type": "Character",
+                  "Words": [
+                    "''$",
+                    "'''",
+                    "''\\",
+                    "''\\n",
+                    "''\\r",
+                    "''\\t"
+                  ],
+                  "Attributes": {
+                    "Element": "Character"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "Type": "String",
+            "Attributes": {
+              "Element": "String"
+            },
+            "Delimiters": "!\"#$%&'()*,:;<=>?@[\\]^`{|}~",
+            "Properties": {
+              "CloseOnEndOfLine": true,
+              "CloseOnTerm": true,
+              "UseDelimitersForText": true
+            },
+            "TokenRange": {
+              "Open": "./"
+            }
+          },
+          {
+            "Type": "String",
+            "Attributes": {
+              "Element": "String"
+            },
+            "Delimiters": "!\"#$%&'()*,:;<=>?@[\\]^`{|}~",
+            "Properties": {
+              "CloseOnEndOfLine": true,
+              "CloseOnTerm": true,
+              "UseDelimitersForText": true
+            },
+            "TokenRange": {
+              "Open": "../"
+            }
+          },
+          {
+            "Type": "String",
+            "Attributes": {
+              "Element": "String"
+            },
+            "Delimiters": "!\"#$%&'()*,:;<=>?@[\\]^`{|}~",
+            "Properties": {
+              "CloseOnEndOfLine": true,
+              "CloseOnTerm": true,
+              "UseDelimitersForText": true
+            },
+            "TokenRange": {
+              "Open": "~/"
+            }
+          },
+          {
+            "Type": "String",
+            "Attributes": {
+              "Element": "String"
+            },
+            "Delimiters": "!\"#$%&'()*,:;<=>?@[\\]^`{|}~",
+            "Properties": {
+              "CloseOnEndOfLine": true,
+              "CloseOnTerm": true,
+              "UseDelimitersForText": true
+            },
+            "TokenRange": {
+              "Open": "<"
+            }
+          },
+          {
+            "Type": "Symbol",
+            "Attributes": {
+              "Element": "Symbol"
+            },
+            "Properties": {
+              "CloseOnAnyTerm": true,
+              "CloseOnEndOfLine": true
+            },
+            "TokenRange": {
+              "Open": "-",
+              "OpenBreakType": "Any"
+            }
+          }
+        ],
+        "KeyList": [
+          {
+            "Type": "ReservedWord",
+            "Words": [
+              "assert",
+              "else",
+              "if",
+              "in",
+              "inherit",
+              "let",
+              "or",
+              "rec",
+              "then",
+              "with"
+            ],
+            "Attributes": {
+              "Element": "ReservedWord"
+            }
+          },
+          {
+            "Type": "Value",
+            "Words": [
+              "false",
+              "null",
+              "true"
+            ],
+            "Attributes": {
+              "Element": "Value"
+            }
+          },
+          {
+            "Type": "Method",
+            "Words": [
+              "abort",
+              "baseNameOf",
+              "break",
+              "builtins",
+              "builtins.abort",
+              "builtins.add",
+              "builtins.addDrvOutputDependencies",
+              "builtins.addErrorContext",
+              "builtins.all",
+              "builtins.any",
+              "builtins.appendContext",
+              "builtins.attrNames",
+              "builtins.attrValues",
+              "builtins.baseNameOf",
+              "builtins.bitAnd",
+              "builtins.bitOr",
+              "builtins.bitXor",
+              "builtins.break",
+              "builtins.catAttrs",
+              "builtins.ceil",
+              "builtins.compareVersions",
+              "builtins.concatLists",
+              "builtins.concatMap",
+              "builtins.concatStringsSep",
+              "builtins.convertHash",
+              "builtins.currentSystem",
+              "builtins.currentTime",
+              "builtins.deepSeq",
+              "builtins.derivation",
+              "builtins.dirOf",
+              "builtins.div",
+              "builtins.elem",
+              "builtins.elemAt",
+              "builtins.fetchClosure",
+              "builtins.fetchGit",
+              "builtins.fetchMercurial",
+              "builtins.fetchTarball",
+              "builtins.fetchTree",
+              "builtins.fetchurl",
+              "builtins.filter",
+              "builtins.filterSource",
+              "builtins.findFile",
+              "builtins.flakeRefToString",
+              "builtins.floor",
+              "builtins.foldl'",
+              "builtins.fromJSON",
+              "builtins.fromTOML",
+              "builtins.functionArgs",
+              "builtins.genList",
+              "builtins.genericClosure",
+              "builtins.getAttr",
+              "builtins.getContext",
+              "builtins.getEnv",
+              "builtins.getFlake",
+              "builtins.groupBy",
+              "builtins.hasAttr",
+              "builtins.hasContext",
+              "builtins.hashFile",
+              "builtins.hashString",
+              "builtins.head",
+              "builtins.import",
+              "builtins.intersectAttrs",
+              "builtins.isAttrs",
+              "builtins.isBool",
+              "builtins.isFloat",
+              "builtins.isFunction",
+              "builtins.isInt",
+              "builtins.isList",
+              "builtins.isNull",
+              "builtins.isPath",
+              "builtins.isString",
+              "builtins.langVersion",
+              "builtins.length",
+              "builtins.lessThan",
+              "builtins.listToAttrs",
+              "builtins.map",
+              "builtins.mapAttrs",
+              "builtins.match",
+              "builtins.mul",
+              "builtins.nixPath",
+              "builtins.nixVersion",
+              "builtins.outputOf",
+              "builtins.parseDrvName",
+              "builtins.parseFlakeRef",
+              "builtins.partition",
+              "builtins.path",
+              "builtins.pathExists",
+              "builtins.placeholder",
+              "builtins.readDir",
+              "builtins.readFile",
+              "builtins.readFileType",
+              "builtins.removeAttrs",
+              "builtins.replaceStrings",
+              "builtins.scopedImport",
+              "builtins.seq",
+              "builtins.sort",
+              "builtins.split",
+              "builtins.splitVersion",
+              "builtins.storeDir",
+              "builtins.storePath",
+              "builtins.stringLength",
+              "builtins.sub",
+              "builtins.substring",
+              "builtins.tail",
+              "builtins.throw",
+              "builtins.toFile",
+              "builtins.toJSON",
+              "builtins.toPath",
+              "builtins.toString",
+              "builtins.toXML",
+              "builtins.trace",
+              "builtins.traceVerbose",
+              "builtins.tryEval",
+              "builtins.typeOf",
+              "builtins.unsafeDiscardOutputDependency",
+              "builtins.unsafeDiscardStringContext",
+              "builtins.unsafeGetAttrPos",
+              "builtins.warn",
+              "builtins.zipAttrsWith",
+              "derivation",
+              "derivationStrict",
+              "dirOf",
+              "fetchGit",
+              "fetchMercurial",
+              "fetchTarball",
+              "fetchTree",
+              "fromTOML",
+              "import",
+              "isNull",
+              "map",
+              "placeholder",
+              "removeAttrs",
+              "scopedImport",
+              "throw",
+              "toString"
+            ],
+            "Attributes": {
+              "Element": "Method"
+            }
+          },
+          {
+            "Type": "Symbol",
+            "Words": [
+              "!",
+              "${",
+              "%",
+              "&",
+              "(",
+              ")",
+              "*",
+              "+",
+              ",",
+              "->",
+              ".",
+              "...",
+              "/",
+              ":",
+              ";",
+              "<",
+              "=",
+              ">",
+              "?",
+              "@",
+              "[",
+              "]",
+              "{",
+              "|",
+              "}"
+            ],
+            "Attributes": {
+              "Element": "Symbol"
+            }
+          }
+        ],
+        "Set": [
+          {
+            "Type": "Numbers",
+            "Symbols": ".0123456789",
+            "Attributes": {
+              "Element": "Number"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "CodeFolding": {
+    "Ranges": [
+      {
+        "Options": {
+          "StringEscapeChar": "\\"
+        },
+        "SkipRegion": [
+          {
+            "OpenToken": "\"",
+            "CloseToken": "\"",
+            "RegionType": "SingleLineString"
+          }
+        ],
+        "FoldRegion": [
+          {
+            "OpenToken": "{",
+            "CloseToken": "}",
+            "Properties": {
+              "BreakCharFollows": false
+            }
+          },
+          {
+            "OpenToken": "[",
+            "CloseToken": "]",
+            "Properties": {
+              "BreakCharFollows": false
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "MatchingPair": {
+    "Pairs": [
+      {
+        "OpenToken": "\"",
+        "CloseToken": "\""
+      },
+      {
+        "OpenToken": "(",
+        "CloseToken": ")"
+      },
+      {
+        "OpenToken": "[",
+        "CloseToken": "]"
+      },
+      {
+        "OpenToken": "{",
+        "CloseToken": "}"
+      }
+    ]
+  },
+  "CompletionProposal": {
+    "SkipRegion": [
+      {
+        "OpenToken": "\"",
+        "CloseToken": "\"",
+        "RegionType": "SingleLineString"
+      },
+      {
+        "OpenToken": "#",
+        "RegionType": "SingleLine"
+      }
+    ]
+  }
+}

@@ -9123,6 +9123,7 @@ const
     LCancelled: Boolean;
     LCodeFoldingRange: TTextEditorCodeFoldingRange;
     LCharSet: TTextEditorCharSet;
+    LPCloseText: PChar;
   begin
     if Highlighter.CodeFoldingRangeCount = 0 then
       Exit;
@@ -9212,7 +9213,14 @@ const
 
             if LOpenTokenSkipFoldRangeList.Count = 0 then
             begin
-              RegionItemsClose;
+              repeat
+                LPCloseText := LPText;
+
+                RegionItemsClose;
+
+                if LPText > LPCloseText then
+                  LBeginningOfLine := False;
+              until LPText = LPCloseText;
 
               if RegionItemsOpen then
                 Break; { OpenTokenBreaksLine region item option breaks }

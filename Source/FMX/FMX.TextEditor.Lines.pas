@@ -1,4 +1,4 @@
-﻿{$WARN WIDECHAR_REDUCED OFF} // CharInSet is slow in loops
+﻿{$WARN WIDECHAR_REDUCED OFF}
 unit FMX.TextEditor.Lines;
 
 {$I FMX.TextEditor.Defines.inc}

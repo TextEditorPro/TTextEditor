@@ -1,0 +1,895 @@
+{
+  "Highlighter": {
+    "Sample": [
+      "// Hello, World! in Rattle\r\n",
+      "#[unconfined]\r\n",
+      "fn main() {\r\n",
+      "    println!(\"Hello, World!\");\r\n",
+      "}"
+    ],
+    "MainRules": {
+      "Attributes": {
+        "Element": "Editor"
+      },
+      "Properties": {
+        "NestedComments": true,
+        "HighlightMethodCalls": true
+      },
+      "CaseSensitive": true,
+      "SubRules": {
+        "Range": [
+          {
+            "Type": "BlockComment",
+            "Attributes": {
+              "Element": "Comment"
+            },
+            "TokenRange": {
+              "Open": "/*",
+              "Close": "*/"
+            }
+          },
+          {
+            "Type": "LineComment",
+            "Attributes": {
+              "Element": "Comment"
+            },
+            "Properties": {
+              "CloseOnEndOfLine": true
+            },
+            "TokenRange": {
+              "Open": "//"
+            }
+          },
+          {
+            "Type": "String",
+            "Attributes": {
+              "Element": "String"
+            },
+            "Properties": {
+              "CloseOnEndOfLine": true
+            },
+            "TokenRange": {
+              "Open": "\"",
+              "Close": "\""
+            },
+            "SubRules": {
+              "Range": [
+                {
+                  "Type": "String",
+                  "Attributes": {
+                    "Element": "Character"
+                  },
+                  "AllowedCharacters": "nrt0xu{}0123456789abcdefABCDEF",
+                  "TokenRange": {
+                    "Open": "\\",
+                    "OpenBreakType": "Any"
+                  }
+                },
+                {
+                  "Type": "String",
+                  "Attributes": {
+                    "Element": "Character"
+                  },
+                  "Properties": {
+                    "CloseOnEndOfLine": true,
+                    "CloseOnAnyTerm": true
+                  },
+                  "TokenRange": {
+                    "Open": "\\\"",
+                    "OpenBreakType": "Any",
+                    "Close": ""
+                  }
+                },
+                {
+                  "Type": "String",
+                  "Attributes": {
+                    "Element": "Character"
+                  },
+                  "Properties": {
+                    "CloseOnEndOfLine": true,
+                    "CloseOnAnyTerm": true
+                  },
+                  "TokenRange": {
+                    "Open": "\\\\",
+                    "OpenBreakType": "Any",
+                    "Close": ""
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "Type": "String",
+            "Attributes": {
+              "Element": "String"
+            },
+            "Properties": {
+              "CloseOnEndOfLine": true
+            },
+            "TokenRange": {
+              "Open": "b\"",
+              "Close": "\""
+            },
+            "SubRules": {
+              "Range": [
+                {
+                  "Type": "String",
+                  "Attributes": {
+                    "Element": "Character"
+                  },
+                  "AllowedCharacters": "nrt0xu{}0123456789abcdefABCDEF",
+                  "TokenRange": {
+                    "Open": "\\",
+                    "OpenBreakType": "Any"
+                  }
+                },
+                {
+                  "Type": "String",
+                  "Attributes": {
+                    "Element": "Character"
+                  },
+                  "Properties": {
+                    "CloseOnEndOfLine": true,
+                    "CloseOnAnyTerm": true
+                  },
+                  "TokenRange": {
+                    "Open": "\\\"",
+                    "OpenBreakType": "Any",
+                    "Close": ""
+                  }
+                },
+                {
+                  "Type": "String",
+                  "Attributes": {
+                    "Element": "Character"
+                  },
+                  "Properties": {
+                    "CloseOnEndOfLine": true,
+                    "CloseOnAnyTerm": true
+                  },
+                  "TokenRange": {
+                    "Open": "\\\\",
+                    "OpenBreakType": "Any",
+                    "Close": ""
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "Type": "String",
+            "Attributes": {
+              "Element": "String"
+            },
+            "Properties": {
+              "CloseOnEndOfLine": true
+            },
+            "TokenRange": {
+              "Open": "c\"",
+              "Close": "\""
+            },
+            "SubRules": {
+              "Range": [
+                {
+                  "Type": "String",
+                  "Attributes": {
+                    "Element": "Character"
+                  },
+                  "AllowedCharacters": "nrt0xu{}0123456789abcdefABCDEF",
+                  "TokenRange": {
+                    "Open": "\\",
+                    "OpenBreakType": "Any"
+                  }
+                },
+                {
+                  "Type": "String",
+                  "Attributes": {
+                    "Element": "Character"
+                  },
+                  "Properties": {
+                    "CloseOnEndOfLine": true,
+                    "CloseOnAnyTerm": true
+                  },
+                  "TokenRange": {
+                    "Open": "\\\"",
+                    "OpenBreakType": "Any",
+                    "Close": ""
+                  }
+                },
+                {
+                  "Type": "String",
+                  "Attributes": {
+                    "Element": "Character"
+                  },
+                  "Properties": {
+                    "CloseOnEndOfLine": true,
+                    "CloseOnAnyTerm": true
+                  },
+                  "TokenRange": {
+                    "Open": "\\\\",
+                    "OpenBreakType": "Any",
+                    "Close": ""
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "Type": "String",
+            "Attributes": {
+              "Element": "String"
+            },
+            "TokenRange": {
+              "Open": "r\"",
+              "Close": "\""
+            }
+          },
+          {
+            "Type": "String",
+            "Attributes": {
+              "Element": "String"
+            },
+            "TokenRange": {
+              "Open": "r#\"",
+              "Close": "\"#"
+            }
+          },
+          {
+            "Type": "String",
+            "Attributes": {
+              "Element": "String"
+            },
+            "TokenRange": {
+              "Open": "r##\"",
+              "Close": "\"##"
+            }
+          },
+          {
+            "Type": "String",
+            "Attributes": {
+              "Element": "String"
+            },
+            "TokenRange": {
+              "Open": "r###\"",
+              "Close": "\"###"
+            }
+          },
+          {
+            "Type": "String",
+            "Attributes": {
+              "Element": "String"
+            },
+            "TokenRange": {
+              "Open": "br\"",
+              "Close": "\""
+            }
+          },
+          {
+            "Type": "String",
+            "Attributes": {
+              "Element": "String"
+            },
+            "TokenRange": {
+              "Open": "br#\"",
+              "Close": "\"#"
+            }
+          },
+          {
+            "Type": "String",
+            "Attributes": {
+              "Element": "String"
+            },
+            "TokenRange": {
+              "Open": "br##\"",
+              "Close": "\"##"
+            }
+          },
+          {
+            "Type": "String",
+            "Attributes": {
+              "Element": "String"
+            },
+            "TokenRange": {
+              "Open": "br###\"",
+              "Close": "\"###"
+            }
+          },
+          {
+            "Type": "String",
+            "Attributes": {
+              "Element": "String"
+            },
+            "TokenRange": {
+              "Open": "cr\"",
+              "Close": "\""
+            }
+          },
+          {
+            "Type": "String",
+            "Attributes": {
+              "Element": "String"
+            },
+            "TokenRange": {
+              "Open": "cr#\"",
+              "Close": "\"#"
+            }
+          },
+          {
+            "Type": "String",
+            "Attributes": {
+              "Element": "String"
+            },
+            "TokenRange": {
+              "Open": "cr##\"",
+              "Close": "\"##"
+            }
+          },
+          {
+            "Type": "String",
+            "Attributes": {
+              "Element": "String"
+            },
+            "TokenRange": {
+              "Open": "cr###\"",
+              "Close": "\"###"
+            }
+          },
+          {
+            "Type": "String",
+            "Attributes": {
+              "Element": "String"
+            },
+            "Delimiters": "\",;:<>=()[]{}+-*/&|!?@^%.`",
+            "Properties": {
+              "CloseOnEndOfLine": true,
+              "CloseOnTerm": true
+            },
+            "TokenRange": {
+              "Open": "'",
+              "Close": "'",
+              "CloseBreakType": "Any"
+            },
+            "SubRules": {
+              "Range": [
+                {
+                  "Type": "String",
+                  "Attributes": {
+                    "Element": "Character"
+                  },
+                  "AllowedCharacters": "nrt0xu{}0123456789abcdefABCDEF",
+                  "TokenRange": {
+                    "Open": "\\",
+                    "OpenBreakType": "Any"
+                  }
+                },
+                {
+                  "Type": "String",
+                  "Attributes": {
+                    "Element": "Character"
+                  },
+                  "Properties": {
+                    "CloseOnEndOfLine": true,
+                    "CloseOnAnyTerm": true
+                  },
+                  "TokenRange": {
+                    "Open": "\\'",
+                    "OpenBreakType": "Any",
+                    "Close": ""
+                  }
+                },
+                {
+                  "Type": "String",
+                  "Attributes": {
+                    "Element": "Character"
+                  },
+                  "Properties": {
+                    "CloseOnEndOfLine": true,
+                    "CloseOnAnyTerm": true
+                  },
+                  "TokenRange": {
+                    "Open": "\\\\",
+                    "OpenBreakType": "Any",
+                    "Close": ""
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "Type": "String",
+            "Attributes": {
+              "Element": "String"
+            },
+            "Delimiters": "\",;:<>=()[]{}+-*/&|!?@^%.`",
+            "Properties": {
+              "CloseOnEndOfLine": true,
+              "CloseOnTerm": true
+            },
+            "TokenRange": {
+              "Open": "b'",
+              "Close": "'",
+              "CloseBreakType": "Any"
+            },
+            "SubRules": {
+              "Range": [
+                {
+                  "Type": "String",
+                  "Attributes": {
+                    "Element": "Character"
+                  },
+                  "AllowedCharacters": "nrt0xu{}0123456789abcdefABCDEF",
+                  "TokenRange": {
+                    "Open": "\\",
+                    "OpenBreakType": "Any"
+                  }
+                },
+                {
+                  "Type": "String",
+                  "Attributes": {
+                    "Element": "Character"
+                  },
+                  "Properties": {
+                    "CloseOnEndOfLine": true,
+                    "CloseOnAnyTerm": true
+                  },
+                  "TokenRange": {
+                    "Open": "\\'",
+                    "OpenBreakType": "Any",
+                    "Close": ""
+                  }
+                },
+                {
+                  "Type": "String",
+                  "Attributes": {
+                    "Element": "Character"
+                  },
+                  "Properties": {
+                    "CloseOnEndOfLine": true,
+                    "CloseOnAnyTerm": true
+                  },
+                  "TokenRange": {
+                    "Open": "\\\\",
+                    "OpenBreakType": "Any",
+                    "Close": ""
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "Type": "Method",
+            "Attributes": {
+              "Element": "MethodName"
+            },
+            "Properties": {
+              "CloseOnEndOfLine": true,
+              "AlternativeClose": [
+                "(",
+                "<"
+              ]
+            },
+            "TokenRange": {
+              "Open": "fn",
+              "Close": "{"
+            }
+          },
+          {
+            "Type": "Number",
+            "Attributes": {
+              "Element": "Number"
+            },
+            "Properties": {
+              "CloseOnTerm": true,
+              "CloseOnEndOfLine": true
+            },
+            "TokenRange": {
+              "Open": "0",
+              "OpenBreakType": "Term"
+            }
+          },
+          {
+            "Type": "HexNumber",
+            "Attributes": {
+              "Element": "HexNumber"
+            },
+            "AllowedCharacters": "0123456789abcdefABCDEF_",
+            "Properties": {
+              "CloseOnTerm": true,
+              "CloseOnEndOfLine": true
+            },
+            "TokenRange": {
+              "Open": "0x",
+              "OpenBreakType": "Any"
+            }
+          },
+          {
+            "Type": "HexNumber",
+            "Attributes": {
+              "Element": "HexNumber"
+            },
+            "AllowedCharacters": "01_",
+            "Properties": {
+              "CloseOnTerm": true,
+              "CloseOnEndOfLine": true
+            },
+            "TokenRange": {
+              "Open": "0b",
+              "OpenBreakType": "Any"
+            }
+          },
+          {
+            "Type": "HexNumber",
+            "Attributes": {
+              "Element": "HexNumber"
+            },
+            "AllowedCharacters": "01234567_",
+            "Properties": {
+              "CloseOnTerm": true,
+              "CloseOnEndOfLine": true
+            },
+            "TokenRange": {
+              "Open": "0o",
+              "OpenBreakType": "Any"
+            }
+          },
+          {
+            "Type": "Directive",
+            "Attributes": {
+              "Element": "Directive"
+            },
+            "Properties": {
+              "CloseOnEndOfLine": true
+            },
+            "TokenRange": {
+              "Open": "#"
+            }
+          }
+        ],
+        "KeyList": [
+          {
+            "Name": "Keywords",
+            "Type": "ReservedWord",
+            "Words": [
+              "abstract",
+              "always",
+              "as",
+              "asm",
+              "async",
+              "await",
+              "become",
+              "box",
+              "break",
+              "canceled",
+              "const",
+              "continue",
+              "crate",
+              "do",
+              "dyn",
+              "else",
+              "ensures",
+              "enum",
+              "extern",
+              "false",
+              "final",
+              "finally",
+              "fn",
+              "for",
+              "gen",
+              "ghost",
+              "if",
+              "impl",
+              "in",
+              "let",
+              "loop",
+              "macro",
+              "macro_rules",
+              "match",
+              "mod",
+              "move",
+              "mut",
+              "override",
+              "panics_only_if",
+              "pin",
+              "priv",
+              "pub",
+              "ref",
+              "requires",
+              "return",
+              "safe",
+              "self",
+              "Self",
+              "spec",
+              "static",
+              "struct",
+              "super",
+              "total_if",
+              "trait",
+              "true",
+              "try",
+              "type",
+              "typeof",
+              "unsafe",
+              "unsized",
+              "use",
+              "virtual",
+              "where",
+              "while",
+              "yield",
+              "\u03BB"
+            ],
+            "Attributes": {
+              "Element": "ReservedWord"
+            }
+          },
+          {
+            "Name": "Types",
+            "Type": "Method",
+            "Words": [
+              "Arc",
+              "AsMut",
+              "AsRef",
+              "Box",
+              "BTreeMap",
+              "BTreeSet",
+              "Cell",
+              "Clone",
+              "Copy",
+              "Cow",
+              "Debug",
+              "Default",
+              "Deref",
+              "Display",
+              "Drop",
+              "Eq",
+              "Err",
+              "Error",
+              "Fn",
+              "FnMut",
+              "FnOnce",
+              "From",
+              "Hash",
+              "HashMap",
+              "HashSet",
+              "Into",
+              "Iterator",
+              "Mutex",
+              "None",
+              "Ok",
+              "Option",
+              "Ord",
+              "PartialEq",
+              "PartialOrd",
+              "Path",
+              "PathBuf",
+              "Rc",
+              "RefCell",
+              "Result",
+              "RwLock",
+              "Send",
+              "Sized",
+              "Some",
+              "String",
+              "Sync",
+              "ToString",
+              "Vec",
+              "VecDeque",
+              "bool",
+              "char",
+              "f32",
+              "f64",
+              "i8",
+              "i16",
+              "i32",
+              "i64",
+              "i128",
+              "isize",
+              "str",
+              "u8",
+              "u16",
+              "u32",
+              "u64",
+              "u128",
+              "usize",
+              "\u2115",
+              "\u2124"
+            ],
+            "Attributes": {
+              "Element": "Method"
+            }
+          },
+          {
+            "Name": "Macros",
+            "Type": "MethodName",
+            "Words": [
+              "assert",
+              "assert_eq",
+              "assert_ne",
+              "cfg",
+              "column",
+              "compile_error",
+              "concat",
+              "dbg",
+              "debug_assert",
+              "env",
+              "eprint",
+              "eprintln",
+              "file",
+              "format",
+              "format_args",
+              "include",
+              "include_str",
+              "line",
+              "matches",
+              "module_path",
+              "panic",
+              "print",
+              "println",
+              "prove",
+              "stringify",
+              "thread_local",
+              "todo",
+              "unimplemented",
+              "unreachable",
+              "vec",
+              "write",
+              "writeln"
+            ],
+            "Attributes": {
+              "Element": "MethodName"
+            }
+          },
+          {
+            "Type": "Symbol",
+            "Words": [
+              ":",
+              ";",
+              "<",
+              ">",
+              "=",
+              "/",
+              "%",
+              "&",
+              "|",
+              "^",
+              "*",
+              ".",
+              ",",
+              "-",
+              "+",
+              "!",
+              "?",
+              "@",
+              "~",
+              "(",
+              ")",
+              "[",
+              "]",
+              "{",
+              "}",
+              "*\u2124",
+              "+\u2124",
+              "-\u2124",
+              "<\u2124",
+              ">\u2124",
+              "\u00D7",
+              "\u2192",
+              "\u2194",
+              "\u21A6",
+              "\u222A",
+              "\u2237",
+              "\u2261",
+              "\u2262",
+              "\u2264",
+              "\u2264\u2124",
+              "\u2265",
+              "\u2265\u2124",
+              "\u228E",
+              "\u22A4",
+              "\u22A5"
+            ],
+            "Attributes": {
+              "Element": "Symbol"
+            }
+          }
+        ],
+        "Set": [
+          {
+            "Type": "Numbers",
+            "Symbols": ".0123456789",
+            "Attributes": {
+              "Element": "Number"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "CodeFolding": {
+    "Ranges": [
+      {
+        "Options": {
+          "StringEscapeChar": "\\"
+        },
+        "SkipRegion": [
+          {
+            "OpenToken": "\"",
+            "CloseToken": "\"",
+            "RegionType": "SingleLineString"
+          },
+          {
+            "OpenToken": "//",
+            "RegionType": "SingleLine"
+          },
+          {
+            "OpenToken": "/*",
+            "CloseToken": "*/",
+            "RegionType": "MultiLine"
+          }
+        ],
+        "FoldRegion": [
+          {
+            "OpenToken": "{",
+            "CloseToken": "}",
+            "Properties": {
+              "BreakCharFollows": false
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "KeywordImages": {
+    "Items": [
+      {
+        "Word": "continue",
+        "Image": "ArrowUp"
+      },
+      {
+        "Word": "break",
+        "Image": "ArrowDown"
+      },
+      {
+        "Word": "return",
+        "Image": "ArrowDown"
+      }
+    ]
+  },
+  "MatchingPair": {
+    "Pairs": [
+      {
+        "OpenToken": "\"",
+        "CloseToken": "\""
+      },
+      {
+        "OpenToken": "(",
+        "CloseToken": ")"
+      },
+      {
+        "OpenToken": "[",
+        "CloseToken": "]"
+      },
+      {
+        "OpenToken": "{",
+        "CloseToken": "}"
+      }
+    ]
+  },
+  "CompletionProposal": {
+    "SkipRegion": [
+      {
+        "OpenToken": "\"",
+        "CloseToken": "\"",
+        "RegionType": "SingleLineString"
+      },
+      {
+        "OpenToken": "//",
+        "RegionType": "SingleLine"
+      },
+      {
+        "OpenToken": "/*",
+        "CloseToken": "*/",
+        "RegionType": "MultiLine"
+      }
+    ]
+  }
+}

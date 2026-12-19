@@ -3,6 +3,12 @@
         <ProjectGuid>{E522DB5B-D6BB-495E-A6AD-CC5861B82EC6}</ProjectGuid>
     </PropertyGroup>
     <ItemGroup>
+        <Projects Include="..\..\Packages\TextEditor.Delphi.Runtime.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="..\..\Packages\TextEditor.Delphi.Designtime.dproj">
+            <Dependencies/>
+        </Projects>
         <Projects Include="TTextEditorDemo.dproj">
             <Dependencies/>
         </Projects>
@@ -14,6 +20,24 @@
             <Default.Personality/>
         </BorlandProject>
     </ProjectExtensions>
+    <Target Name="TextEditor_Delphi_Runtime">
+        <MSBuild Projects="..\..\Packages\TextEditor.Delphi.Runtime.dproj"/>
+    </Target>
+    <Target Name="TextEditor_Delphi_Runtime:Clean">
+        <MSBuild Projects="..\..\Packages\TextEditor.Delphi.Runtime.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="TextEditor_Delphi_Runtime:Make">
+        <MSBuild Projects="..\..\Packages\TextEditor.Delphi.Runtime.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="TextEditor_Delphi_Designtime">
+        <MSBuild Projects="..\..\Packages\TextEditor.Delphi.Designtime.dproj"/>
+    </Target>
+    <Target Name="TextEditor_Delphi_Designtime:Clean">
+        <MSBuild Projects="..\..\Packages\TextEditor.Delphi.Designtime.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="TextEditor_Delphi_Designtime:Make">
+        <MSBuild Projects="..\..\Packages\TextEditor.Delphi.Designtime.dproj" Targets="Make"/>
+    </Target>
     <Target Name="TTextEditorDemo">
         <MSBuild Projects="TTextEditorDemo.dproj"/>
     </Target>
@@ -24,13 +48,13 @@
         <MSBuild Projects="TTextEditorDemo.dproj" Targets="Make"/>
     </Target>
     <Target Name="Build">
-        <CallTarget Targets="TTextEditorDemo"/>
+        <CallTarget Targets="TextEditor_Delphi_Runtime;TextEditor_Delphi_Designtime;TTextEditorDemo"/>
     </Target>
     <Target Name="Clean">
-        <CallTarget Targets="TTextEditorDemo:Clean"/>
+        <CallTarget Targets="TextEditor_Delphi_Runtime:Clean;TextEditor_Delphi_Designtime:Clean;TTextEditorDemo:Clean"/>
     </Target>
     <Target Name="Make">
-        <CallTarget Targets="TTextEditorDemo:Make"/>
+        <CallTarget Targets="TextEditor_Delphi_Runtime:Make;TextEditor_Delphi_Designtime:Make;TTextEditorDemo:Make"/>
     </Target>
     <Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
 </Project>

@@ -4,7 +4,8 @@ unit FMX.TextEditor.Highlighter.Rules;
 interface
 
 uses
-  System.Classes, System.SysUtils, FMX.TextEditor.Consts, FMX.TextEditor.Highlighter.Attributes, FMX.TextEditor.Highlighter.Token, FMX.TextEditor.Types;
+  System.Classes, System.Generics.Collections, System.SysUtils, FMX.TextEditor.Consts, FMX.TextEditor.Highlighter.Attributes,
+  FMX.TextEditor.Highlighter.Token, FMX.TextEditor.Types;
 
 type
   TTextEditorRange = class;
@@ -121,6 +122,7 @@ type
     FSymbolList: TTextEditorAbstractParserArray;
     FTokens: TList;
     FUseDelimitersForText: Boolean;
+    FWideSymbolList: TObjectDictionary<Char, TTextEditorAbstractParser>;
     function GetKeyList(const AIndex: Integer): TTextEditorKeyList;
     function GetKeyListCount: Integer;
     function GetRange(const AIndex: Integer): TTextEditorRange;
@@ -134,6 +136,7 @@ type
     constructor Create(const AOpenToken: string = ''; const ACloseToken: string = ''); virtual;
     destructor Destroy; override;
     function FindToken(const AString: string): TTextEditorToken;
+    function FindWideParser(const AChar: Char): TTextEditorAbstractParser; inline;
     procedure AddKeyList(const ANewKeyList: TTextEditorKeyList);
     procedure AddRange(const ANewRange: TTextEditorRange);
     procedure AddSet(const ANewSet: TTextEditorSet);
@@ -524,6 +527,12 @@ begin
   end;
 end;
 
+function TTextEditorRange.FindWideParser(const AChar: Char): TTextEditorAbstractParser;
+begin
+  if not Assigned(FWideSymbolList) or not FWideSymbolList.TryGetValue(FCaseFunct(AChar), Result) then
+    Result := nil;
+end;
+
 procedure TTextEditorRange.AddRange(const ANewRange: TTextEditorRange);
 begin
   FRanges.Add(ANewRange);
@@ -662,6 +671,7 @@ var
   LFirstChar: Char;
   LSymbol: string;
   LSet: TTextEditorSet;
+  LWideParser: TTextEditorAbstractParser;
 begin
   Reset;
 
@@ -765,6 +775,25 @@ begin
         if LLength <> 1 then
           TTextEditorParser(SymbolList[LAnsiChar]).AddTokenNode(StringCaseFunct(Copy(LSymbol, 2)), LTempToken,
             LBreakType);
+      end
+      else
+      begin
+        if not Assigned(FWideSymbolList) then
+          FWideSymbolList := TObjectDictionary<Char, TTextEditorAbstractParser>.Create([doOwnsValues]);
+
+        if not FWideSymbolList.TryGetValue(LChar, LWideParser) then
+        begin
+          LToken := if LLength = 1 then LTempToken else FDefaultToken;
+
+          LWideParser := TTextEditorParser.Create(LFirstChar, LToken, LBreakType);
+          FWideSymbolList.Add(LChar, LWideParser);
+        end;
+
+        if LSymbol[LLength] in FDelimiters then
+          LBreakType := btAny;
+
+        if LLength <> 1 then
+          TTextEditorParser(LWideParser).AddTokenNode(StringCaseFunct(Copy(LSymbol, 2)), LTempToken, LBreakType);
       end;
     end;
   end;
@@ -819,6 +848,7 @@ begin
     FSymbolList[LAnsiChar] := nil;
   end;
 
+  FreeAndNil(FWideSymbolList);
   FreeAndNil(FDefaultToken);
   FreeAndNil(FDefaultTermSymbol);
   FreeAndNil(FDefaultSymbols);

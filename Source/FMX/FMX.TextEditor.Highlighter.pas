@@ -476,18 +476,23 @@ begin
     if Ord(LChar) <= TCharacters.AnsiCharHigh then
       LParser := FRange.SymbolList[AnsiChar(FRange.CaseFunct(LChar))]
     else
-    case LChar of
-      { Turkish special characters }
-      'ç', 'Ç':
-         LParser := FRange.SymbolList['C'];
-      'ı', 'İ':
-         LParser := FRange.SymbolList['I'];
-      'ş', 'Ş':
-         LParser := FRange.SymbolList['S'];
-      'ğ', 'Ğ':
-         LParser := FRange.SymbolList['G'];
-    else
-      LParser := FRange.SymbolList['a'];
+    begin
+      LParser := FRange.FindWideParser(LChar);
+
+      if not Assigned(LParser) then
+      case LChar of
+        { Turkish special characters }
+        'ç', 'Ç':
+           LParser := FRange.SymbolList['C'];
+        'ı', 'İ':
+           LParser := FRange.SymbolList['I'];
+        'ş', 'Ş':
+           LParser := FRange.SymbolList['S'];
+        'ğ', 'Ğ':
+           LParser := FRange.SymbolList['G'];
+      else
+        LParser := FRange.SymbolList['a'];
+      end;
     end;
 
     FRightToLeftToken := False;

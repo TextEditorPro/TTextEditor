@@ -1,0 +1,456 @@
+{
+  "Highlighter": {
+    "Sample": [
+      "%% Hello, World! in Mermaid\r\n",
+      "flowchart TD\r\n",
+      "    A[Christmas] -->|Get money| B(Go shopping)\r\n",
+      "    B --> C{Let me think}\r\n",
+      "    subgraph shop\r\n",
+      "        C -->|One| D[Laptop]\r\n",
+      "        C -->|Two| E[iPhone]\r\n",
+      "    end\r\n",
+      "    style A fill:#f9f,stroke-width:4px"
+    ],
+    "MainRules": {
+      "Name": "Mermaid",
+      "CaseSensitive": true,
+      "Attributes": {
+        "Element": "Editor"
+      },
+      "SubRules": {
+        "Range": [
+          {
+            "Type": "Directive",
+            "Attributes": {
+              "Element": "Directive"
+            },
+            "TokenRange": {
+              "Open": "%%{",
+              "Close": "}%%"
+            }
+          },
+          {
+            "Type": "LineComment",
+            "Attributes": {
+              "Element": "Comment"
+            },
+            "Properties": {
+              "OpenBeginningOfLine": true,
+              "CloseOnEndOfLine": true
+            },
+            "TokenRange": {
+              "Open": "%%"
+            }
+          },
+          {
+            "Type": "String",
+            "Attributes": {
+              "Element": "String"
+            },
+            "Properties": {
+              "CloseOnEndOfLine": true
+            },
+            "TokenRange": {
+              "Open": "\"",
+              "Close": "\""
+            }
+          },
+          {
+            "Type": "String",
+            "Attributes": {
+              "Element": "String"
+            },
+            "Properties": {
+              "CloseOnEndOfLine": true
+            },
+            "TokenRange": {
+              "Open": ": "
+            }
+          },
+          {
+            "Type": "String",
+            "Attributes": {
+              "Element": "String"
+            },
+            "Properties": {
+              "CloseOnEndOfLine": true
+            },
+            "TokenRange": {
+              "Open": "[",
+              "Close": "]"
+            }
+          },
+          {
+            "Type": "String",
+            "Attributes": {
+              "Element": "String"
+            },
+            "Properties": {
+              "CloseOnEndOfLine": true
+            },
+            "TokenRange": {
+              "Open": "(",
+              "Close": ")"
+            }
+          },
+          {
+            "Type": "String",
+            "Attributes": {
+              "Element": "String"
+            },
+            "Properties": {
+              "CloseOnEndOfLine": true
+            },
+            "TokenRange": {
+              "Open": "{",
+              "Close": "}"
+            }
+          },
+          {
+            "Type": "String",
+            "Attributes": {
+              "Element": "String"
+            },
+            "Properties": {
+              "CloseOnEndOfLine": true
+            },
+            "TokenRange": {
+              "Open": "|",
+              "Close": "|"
+            }
+          },
+          {
+            "Type": "Attribute",
+            "Attributes": {
+              "Element": "Attribute"
+            },
+            "Properties": {
+              "CloseOnEndOfLine": true
+            },
+            "TokenRange": {
+              "Open": "<<",
+              "Close": ">>"
+            }
+          },
+          {
+            "Type": "HexNumber",
+            "Attributes": {
+              "Element": "HexNumber"
+            },
+            "AllowedCharacters": "0123456789abcdefABCDEF",
+            "TokenRange": {
+              "Open": ":#"
+            }
+          }
+        ],
+        "KeyList": [
+          {
+            "Type": "ReservedWord",
+            "Words": [
+              "accDescr",
+              "accTitle",
+              "activate",
+              "actor",
+              "alt",
+              "and",
+              "architecture-beta",
+              "as",
+              "autonumber",
+              "axisFormat",
+              "block-beta",
+              "box",
+              "branch",
+              "break",
+              "C4Component",
+              "C4Container",
+              "C4Context",
+              "C4Deployment",
+              "C4Dynamic",
+              "callback",
+              "checkout",
+              "cherry-pick",
+              "class",
+              "classDef",
+              "classDiagram",
+              "classDiagram-v2",
+              "click",
+              "commit",
+              "create",
+              "critical",
+              "cssClass",
+              "dateFormat",
+              "deactivate",
+              "destroy",
+              "direction",
+              "else",
+              "end",
+              "erDiagram",
+              "excludes",
+              "flowchart",
+              "flowchart-elk",
+              "for",
+              "gantt",
+              "gitGraph",
+              "graph",
+              "includes",
+              "journey",
+              "kanban",
+              "left of",
+              "link",
+              "links",
+              "linkStyle",
+              "loop",
+              "merge",
+              "mindmap",
+              "namespace",
+              "note",
+              "Note ",
+              "opt",
+              "option",
+              "over",
+              "packet-beta",
+              "par",
+              "par_over",
+              "participant",
+              "pie",
+              "quadrantChart",
+              "radar-beta",
+              "rect",
+              "requirementDiagram",
+              "right of",
+              "sankey-beta",
+              "section",
+              "sequenceDiagram",
+              "state",
+              "stateDiagram",
+              "stateDiagram-v2",
+              "style",
+              "subgraph",
+              "tickInterval",
+              "timeline",
+              "title",
+              "todayMarker",
+              "treemap-beta",
+              "x-axis",
+              "xychart-beta",
+              "y-axis"
+            ],
+            "Attributes": {
+              "Element": "ReservedWord"
+            }
+          },
+          {
+            "Type": "Value",
+            "Words": [
+              "BT",
+              "LR",
+              "RL",
+              "TB",
+              "TD"
+            ],
+            "Attributes": {
+              "Element": "Value"
+            }
+          },
+          {
+            "Type": "Attribute",
+            "Words": [
+              "FK",
+              "PK",
+              "UK"
+            ],
+            "Attributes": {
+              "Element": "Attribute"
+            }
+          },
+          {
+            "Type": "Symbol",
+            "Words": [
+              "!",
+              "#",
+              "$",
+              "%",
+              "&",
+              "'",
+              ")",
+              "*",
+              "+",
+              ",",
+              "-",
+              ".",
+              "/",
+              ":",
+              ";",
+              "<",
+              "=",
+              ">",
+              "?",
+              "@",
+              "\\",
+              "]",
+              "^",
+              "`",
+              "}",
+              "~",
+              "()",
+              "[*]",
+              "<|",
+              "|>",
+              "||",
+              "|{",
+              "}|",
+              "|o--",
+              "|o..",
+              "o{",
+              "o|"
+            ],
+            "Attributes": {
+              "Element": "Symbol"
+            }
+          }
+        ],
+        "Set": [
+          {
+            "Type": "Number",
+            "Symbols": "0123456789",
+            "Attributes": {
+              "Element": "Number"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "CodeFolding": {
+    "Ranges": [
+      {
+        "SkipRegion": [
+          {
+            "OpenToken": "\"",
+            "CloseToken": "\"",
+            "RegionType": "SingleLineString"
+          },
+          {
+            "OpenToken": "%%",
+            "RegionType": "SingleLine"
+          }
+        ],
+        "FoldRegion": [
+          {
+            "OpenToken": "ALT",
+            "CloseToken": "END",
+            "Properties": {
+              "OpenTokenBeginningOfLine": true,
+              "CloseTokenBeginningOfLine": true
+            }
+          },
+          {
+            "OpenToken": "BOX",
+            "CloseToken": "END",
+            "Properties": {
+              "OpenTokenBeginningOfLine": true,
+              "CloseTokenBeginningOfLine": true
+            }
+          },
+          {
+            "OpenToken": "BREAK",
+            "CloseToken": "END",
+            "Properties": {
+              "OpenTokenBeginningOfLine": true,
+              "CloseTokenBeginningOfLine": true
+            }
+          },
+          {
+            "OpenToken": "CRITICAL",
+            "CloseToken": "END",
+            "Properties": {
+              "OpenTokenBeginningOfLine": true,
+              "CloseTokenBeginningOfLine": true
+            }
+          },
+          {
+            "OpenToken": "LOOP",
+            "CloseToken": "END",
+            "Properties": {
+              "OpenTokenBeginningOfLine": true,
+              "CloseTokenBeginningOfLine": true
+            }
+          },
+          {
+            "OpenToken": "OPT",
+            "CloseToken": "END",
+            "Properties": {
+              "OpenTokenBeginningOfLine": true,
+              "CloseTokenBeginningOfLine": true
+            }
+          },
+          {
+            "OpenToken": "PAR",
+            "CloseToken": "END",
+            "Properties": {
+              "OpenTokenBeginningOfLine": true,
+              "CloseTokenBeginningOfLine": true
+            }
+          },
+          {
+            "OpenToken": "PAR_OVER",
+            "CloseToken": "END",
+            "Properties": {
+              "OpenTokenBeginningOfLine": true,
+              "CloseTokenBeginningOfLine": true
+            }
+          },
+          {
+            "OpenToken": "RECT",
+            "CloseToken": "END",
+            "Properties": {
+              "OpenTokenBeginningOfLine": true,
+              "CloseTokenBeginningOfLine": true
+            }
+          },
+          {
+            "OpenToken": "SUBGRAPH",
+            "CloseToken": "END",
+            "Properties": {
+              "OpenTokenBeginningOfLine": true,
+              "CloseTokenBeginningOfLine": true
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "MatchingPair": {
+    "Pairs": [
+      {
+        "OpenToken": "\"",
+        "CloseToken": "\""
+      },
+      {
+        "OpenToken": "(",
+        "CloseToken": ")"
+      },
+      {
+        "OpenToken": "[",
+        "CloseToken": "]"
+      },
+      {
+        "OpenToken": "{",
+        "CloseToken": "}"
+      }
+    ]
+  },
+  "CompletionProposal": {
+    "SkipRegion": [
+      {
+        "OpenToken": "\"",
+        "CloseToken": "\"",
+        "RegionType": "SingleLineString"
+      },
+      {
+        "OpenToken": "%%",
+        "RegionType": "SingleLine"
+      }
+    ]
+  }
+}

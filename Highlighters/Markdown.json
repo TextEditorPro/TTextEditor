@@ -26,46 +26,6 @@
       "SubRules": {
         "Range": [
           {
-            "Type": "String",
-            "Attributes": {
-              "Element": "String"
-            },
-            "TokenRange": {
-              "Open": "\"",
-              "Close": "\""
-            },
-            "SubRules": {
-              "Range": [
-                {
-                  "Type": "String",
-                  "Attributes": {
-                    "Element": "String"
-                  },
-                  "Properties": {
-                    "CloseOnTerm": true
-                  },
-                  "TokenRange": {
-                    "Open": "\\\"",
-                    "Close": ""
-                  }
-                },
-                {
-                  "Type": "String",
-                  "Attributes": {
-                    "Element": "String"
-                  },
-                  "Properties": {
-                    "CloseOnTerm": true
-                  },
-                  "TokenRange": {
-                    "Open": "\\\\",
-                    "Close": ""
-                  }
-                }
-              ]
-            }
-          },
-          {
             "Type": "WebLink",
             "Attributes": {
               "Element": "WebLink"
@@ -101,38 +61,8 @@
               "Element": "String"
             },
             "TokenRange": {
-              "Open": "```",
-              "Close": "```"
-            },
-            "SubRules": {
-              "Range": [
-                {
-                  "Type": "String",
-                  "Attributes": {
-                    "Element": "String"
-                  },
-                  "Properties": {
-                    "CloseOnTerm": true
-                  },
-                  "TokenRange": {
-                    "Open": "\\`",
-                    "Close": ""
-                  }
-                },
-                {
-                  "Type": "String",
-                  "Attributes": {
-                    "Element": "String"
-                  },
-                  "Properties": {
-                    "CloseOnTerm": true
-                  },
-                  "TokenRange": {
-                    "Open": "\\\\",
-                    "Close": ""
-                  }
-                }
-              ]
+              "Open": "`````",
+              "Close": "`````"
             }
           },
           {
@@ -141,38 +71,31 @@
               "Element": "String"
             },
             "TokenRange": {
+              "Open": "````",
+              "Close": "````"
+            }
+          },
+          {
+            "Type": "String",
+            "Attributes": {
+              "Element": "String"
+            },
+            "TokenRange": {
+              "Open": "```",
+              "Close": "```"
+            }
+          },
+          {
+            "Type": "String",
+            "Attributes": {
+              "Element": "String"
+            },
+            "Properties": {
+              "CloseOnEndOfLine": true
+            },
+            "TokenRange": {
               "Open": "``",
               "Close": "``"
-            },
-            "SubRules": {
-              "Range": [
-                {
-                  "Type": "String",
-                  "Attributes": {
-                    "Element": "String"
-                  },
-                  "Properties": {
-                    "CloseOnTerm": true
-                  },
-                  "TokenRange": {
-                    "Open": "\\`",
-                    "Close": ""
-                  }
-                },
-                {
-                  "Type": "String",
-                  "Attributes": {
-                    "Element": "String"
-                  },
-                  "Properties": {
-                    "CloseOnTerm": true
-                  },
-                  "TokenRange": {
-                    "Open": "\\\\",
-                    "Close": ""
-                  }
-                }
-              ]
             }
           },
           {
@@ -193,39 +116,22 @@
             "Attributes": {
               "Element": "String"
             },
+            "Properties": {
+              "CloseOnEndOfLine": true
+            },
             "TokenRange": {
               "Open": "`",
               "Close": "`"
+            }
+          },
+          {
+            "Type": "Symbol",
+            "Attributes": {
+              "Element": "Symbol"
             },
-            "SubRules": {
-              "Range": [
-                {
-                  "Type": "String",
-                  "Attributes": {
-                    "Element": "String"
-                  },
-                  "Properties": {
-                    "CloseOnTerm": true
-                  },
-                  "TokenRange": {
-                    "Open": "\\`",
-                    "Close": ""
-                  }
-                },
-                {
-                  "Type": "String",
-                  "Attributes": {
-                    "Element": "String"
-                  },
-                  "Properties": {
-                    "CloseOnTerm": true
-                  },
-                  "TokenRange": {
-                    "Open": "\\\\",
-                    "Close": ""
-                  }
-                }
-              ]
+            "TokenRange": {
+              "Open": "~~~~",
+              "Close": "~~~~"
             }
           },
           {
@@ -244,16 +150,358 @@
               "Element": "Method"
             },
             "Properties": {
+              "OpenBeginningOfLine": true,
               "CloseOnEndOfLine": true
             },
             "TokenRange": {
-              "Open": "#"
+              "Open": "# "
+            }
+          },
+          {
+            "Type": "Method",
+            "Attributes": {
+              "Element": "Method"
+            },
+            "Properties": {
+              "OpenBeginningOfLine": true,
+              "CloseOnEndOfLine": true
+            },
+            "TokenRange": {
+              "Open": "> # "
+            }
+          },
+          {
+            "Type": "Method",
+            "Attributes": {
+              "Element": "Method"
+            },
+            "Properties": {
+              "OpenBeginningOfLine": true,
+              "CloseOnEndOfLine": true
+            },
+            "TokenRange": {
+              "Open": "## "
+            }
+          },
+          {
+            "Type": "Method",
+            "Attributes": {
+              "Element": "Method"
+            },
+            "Properties": {
+              "OpenBeginningOfLine": true,
+              "CloseOnEndOfLine": true
+            },
+            "TokenRange": {
+              "Open": "> ## "
+            }
+          },
+          {
+            "Type": "Method",
+            "Attributes": {
+              "Element": "Method"
+            },
+            "Properties": {
+              "OpenBeginningOfLine": true,
+              "CloseOnEndOfLine": true
+            },
+            "TokenRange": {
+              "Open": "- ## "
+            }
+          },
+          {
+            "Type": "Method",
+            "Attributes": {
+              "Element": "Method"
+            },
+            "Properties": {
+              "OpenBeginningOfLine": true,
+              "CloseOnEndOfLine": true
+            },
+            "TokenRange": {
+              "Open": "* ## "
+            }
+          },
+          {
+            "Type": "Method",
+            "Attributes": {
+              "Element": "Method"
+            },
+            "Properties": {
+              "OpenBeginningOfLine": true,
+              "CloseOnEndOfLine": true
+            },
+            "TokenRange": {
+              "Open": "+ ## "
+            }
+          },
+          {
+            "Type": "Method",
+            "Attributes": {
+              "Element": "Method"
+            },
+            "Properties": {
+              "OpenBeginningOfLine": true,
+              "CloseOnEndOfLine": true
+            },
+            "TokenRange": {
+              "Open": "### "
+            }
+          },
+          {
+            "Type": "Method",
+            "Attributes": {
+              "Element": "Method"
+            },
+            "Properties": {
+              "OpenBeginningOfLine": true,
+              "CloseOnEndOfLine": true
+            },
+            "TokenRange": {
+              "Open": "> ### "
+            }
+          },
+          {
+            "Type": "Method",
+            "Attributes": {
+              "Element": "Method"
+            },
+            "Properties": {
+              "OpenBeginningOfLine": true,
+              "CloseOnEndOfLine": true
+            },
+            "TokenRange": {
+              "Open": "- ### "
+            }
+          },
+          {
+            "Type": "Method",
+            "Attributes": {
+              "Element": "Method"
+            },
+            "Properties": {
+              "OpenBeginningOfLine": true,
+              "CloseOnEndOfLine": true
+            },
+            "TokenRange": {
+              "Open": "* ### "
+            }
+          },
+          {
+            "Type": "Method",
+            "Attributes": {
+              "Element": "Method"
+            },
+            "Properties": {
+              "OpenBeginningOfLine": true,
+              "CloseOnEndOfLine": true
+            },
+            "TokenRange": {
+              "Open": "+ ### "
+            }
+          },
+          {
+            "Type": "Method",
+            "Attributes": {
+              "Element": "Method"
+            },
+            "Properties": {
+              "OpenBeginningOfLine": true,
+              "CloseOnEndOfLine": true
+            },
+            "TokenRange": {
+              "Open": "#### "
+            }
+          },
+          {
+            "Type": "Method",
+            "Attributes": {
+              "Element": "Method"
+            },
+            "Properties": {
+              "OpenBeginningOfLine": true,
+              "CloseOnEndOfLine": true
+            },
+            "TokenRange": {
+              "Open": "> #### "
+            }
+          },
+          {
+            "Type": "Method",
+            "Attributes": {
+              "Element": "Method"
+            },
+            "Properties": {
+              "OpenBeginningOfLine": true,
+              "CloseOnEndOfLine": true
+            },
+            "TokenRange": {
+              "Open": "- #### "
+            }
+          },
+          {
+            "Type": "Method",
+            "Attributes": {
+              "Element": "Method"
+            },
+            "Properties": {
+              "OpenBeginningOfLine": true,
+              "CloseOnEndOfLine": true
+            },
+            "TokenRange": {
+              "Open": "* #### "
+            }
+          },
+          {
+            "Type": "Method",
+            "Attributes": {
+              "Element": "Method"
+            },
+            "Properties": {
+              "OpenBeginningOfLine": true,
+              "CloseOnEndOfLine": true
+            },
+            "TokenRange": {
+              "Open": "+ #### "
+            }
+          },
+          {
+            "Type": "Method",
+            "Attributes": {
+              "Element": "Method"
+            },
+            "Properties": {
+              "OpenBeginningOfLine": true,
+              "CloseOnEndOfLine": true
+            },
+            "TokenRange": {
+              "Open": "##### "
+            }
+          },
+          {
+            "Type": "Method",
+            "Attributes": {
+              "Element": "Method"
+            },
+            "Properties": {
+              "OpenBeginningOfLine": true,
+              "CloseOnEndOfLine": true
+            },
+            "TokenRange": {
+              "Open": "> ##### "
+            }
+          },
+          {
+            "Type": "Method",
+            "Attributes": {
+              "Element": "Method"
+            },
+            "Properties": {
+              "OpenBeginningOfLine": true,
+              "CloseOnEndOfLine": true
+            },
+            "TokenRange": {
+              "Open": "- ##### "
+            }
+          },
+          {
+            "Type": "Method",
+            "Attributes": {
+              "Element": "Method"
+            },
+            "Properties": {
+              "OpenBeginningOfLine": true,
+              "CloseOnEndOfLine": true
+            },
+            "TokenRange": {
+              "Open": "* ##### "
+            }
+          },
+          {
+            "Type": "Method",
+            "Attributes": {
+              "Element": "Method"
+            },
+            "Properties": {
+              "OpenBeginningOfLine": true,
+              "CloseOnEndOfLine": true
+            },
+            "TokenRange": {
+              "Open": "+ ##### "
+            }
+          },
+          {
+            "Type": "Method",
+            "Attributes": {
+              "Element": "Method"
+            },
+            "Properties": {
+              "OpenBeginningOfLine": true,
+              "CloseOnEndOfLine": true
+            },
+            "TokenRange": {
+              "Open": "###### "
+            }
+          },
+          {
+            "Type": "Method",
+            "Attributes": {
+              "Element": "Method"
+            },
+            "Properties": {
+              "OpenBeginningOfLine": true,
+              "CloseOnEndOfLine": true
+            },
+            "TokenRange": {
+              "Open": "> ###### "
+            }
+          },
+          {
+            "Type": "Method",
+            "Attributes": {
+              "Element": "Method"
+            },
+            "Properties": {
+              "OpenBeginningOfLine": true,
+              "CloseOnEndOfLine": true
+            },
+            "TokenRange": {
+              "Open": "- ###### "
+            }
+          },
+          {
+            "Type": "Method",
+            "Attributes": {
+              "Element": "Method"
+            },
+            "Properties": {
+              "OpenBeginningOfLine": true,
+              "CloseOnEndOfLine": true
+            },
+            "TokenRange": {
+              "Open": "* ###### "
+            }
+          },
+          {
+            "Type": "Method",
+            "Attributes": {
+              "Element": "Method"
+            },
+            "Properties": {
+              "OpenBeginningOfLine": true,
+              "CloseOnEndOfLine": true
+            },
+            "TokenRange": {
+              "Open": "+ ###### "
             }
           },
           {
             "Type": "Number",
             "Attributes": {
               "Element": "Number"
+            },
+            "Properties": {
+              "CloseOnEndOfLine": true
             },
             "TokenRange": {
               "Open": "![[",
@@ -265,6 +513,9 @@
             "Attributes": {
               "Element": "Number"
             },
+            "Properties": {
+              "CloseOnEndOfLine": true
+            },
             "TokenRange": {
               "Open": "[[",
               "Close": "]]"
@@ -274,6 +525,9 @@
             "Type": "Number",
             "Attributes": {
               "Element": "Number"
+            },
+            "Properties": {
+              "CloseOnEndOfLine": true
             },
             "TokenRange": {
               "Open": "[",
@@ -402,6 +656,14 @@
               ":",
               ";",
               "\\",
+              "\\\\",
+              "\\`",
+              "\\*",
+              "\\_",
+              "\\~",
+              "\\#",
+              "\\[",
+              "\\]",
               "{",
               "|",
               "}",
@@ -413,15 +675,6 @@
             ],
             "Attributes": {
               "Element": "Symbol"
-            }
-          }
-        ],
-        "Set": [
-          {
-            "Type": "Numbers",
-            "Symbols": ".0123456789",
-            "Attributes": {
-              "Element": "Number"
             }
           }
         ]

@@ -172,7 +172,7 @@ type
   end;
 
 const
-  cFileTypeHighlighters: array [0 .. 109] of TFileTypeHighlighter = (
+  cFileTypeHighlighters: array [0 .. 112] of TFileTypeHighlighter = (
     (Extensions: '.abap'; Highlighter: 'ABAP'),
     (Extensions: '.as'; Highlighter: 'ActionScript'),
     (Extensions: '.ads;.adb'; Highlighter: 'Ada'),
@@ -187,6 +187,7 @@ const
     (Extensions: '.awk'; Highlighter: 'AWK'),
     (Extensions: '.sh'; Highlighter: 'Bash'),
     (Extensions: '.bat;.cmd'; Highlighter: 'Batch'),
+    (Extensions: '.blood'; Highlighter: 'Blood'),
     (Extensions: '.cs'; Highlighter: 'C#'),
     (Extensions: '.cpp;.hpp'; Highlighter: 'C++'),
     (Extensions: '.c;.h'; Highlighter: 'C'),
@@ -239,6 +240,7 @@ const
     (Extensions: '.mk;.mak;.make'; Highlighter: 'Makefile'),
     (Extensions: '.md'; Highlighter: 'Markdown'),
     (Extensions: '.matlab'; Highlighter: 'MATLAB'),
+    (Extensions: '.mermaid;.mmd'; Highlighter: 'Mermaid'),
     (Extensions: '.eml;.mht'; Highlighter: 'MIME'),
     (Extensions: '.mod;.m2;.def;.mi'; Highlighter: 'Modula-2'),
     (Extensions: '.m3;.i3;.ig;.mg'; Highlighter: 'Modula-3'),
@@ -258,6 +260,7 @@ const
     (Extensions: '.py;.pyi'; Highlighter: 'Python'),
     (Extensions: '.r;.rdata;.rds;.rda'; Highlighter: 'R'),
     (Extensions: '.rkt'; Highlighter: 'Racket'),
+    (Extensions: '.rt'; Highlighter: 'Rattle'),
     (Extensions: '.red;.reds'; Highlighter: 'Red'),
     (Extensions: '.reg'; Highlighter: 'Registry'),
     (Extensions: '.rtf'; Highlighter: 'Rich Text Format'),

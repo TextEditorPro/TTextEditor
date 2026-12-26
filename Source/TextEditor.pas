@@ -1756,11 +1756,9 @@ end;
 destructor TCustomTextEditor.Destroy;
 begin
 {$IFDEF ALPHASKINS}
-  if Assigned(FScrollHelper.Wnd) then
-    FScrollHelper.Wnd.Free;
-
-  if Assigned(FSkinData) then
-    FSkinData.Free;
+  FreeAndNil(FScrollHelper.Wnd);
+  FreeAndNil(FBoundLabel);
+  FreeAndNil(FSkinData);
 {$ENDIF}
 
   if Assigned(FChainedEditor) then
@@ -1860,10 +1858,6 @@ begin
 
   if Length(FWordWrapLine.Width) > 0 then
     SetLength(FWordWrapLine.Width, 0);
-
-{$IFDEF ALPHASKINS}
-  FBoundLabel.Free;
-{$ENDIF}
 
   FPaintHelper.Free;
   FPaintHelper := nil;
@@ -24993,7 +24987,7 @@ begin
     AMessage.Msg := 0;
 
 {$IFDEF ALPHASKINS}
-  if AMessage.Msg = SM_ALPHACMD then
+  if (AMessage.Msg = SM_ALPHACMD) and Assigned(FSkinData) then
   case AMessage.WParamHi of
     AC_CTRLHANDLED:
       begin

@@ -377,6 +377,7 @@ type
     FKeyCommands: TTextEditorKeyCommands;
     FKeyboardHandler: TTextEditorKeyboardHandler;
     FKeywordImages: TTextEditorKeywordImages;
+    FKeepTextPosition: Boolean;
     FLast: TTextEditorLast;
     FLeftMargin: TTextEditorLeftMargin;
     FLeftMarginCharWidth: Integer;
@@ -539,6 +540,7 @@ type
     procedure AfterSetText(ASender: TObject);
     procedure AssignSearchEngine(const AEngine: TTextEditorSearchEngine);
     procedure BeforeSetText(ASender: TObject);
+    procedure BeginKeepTextPosition;
     procedure BeginUndoUpdate;
     procedure BookmarkListChanged(ASender: TObject);
     procedure BorderChanged(ASender: TObject);
@@ -609,6 +611,7 @@ type
     procedure DoWordRight(const ACommand: TTextEditorCommand);
     procedure DragMinimap(const AY: Integer);
     procedure ExecuteCommandAtMultiCarets(const ACommand: TTextEditorCommand; const AChar: Char; const AData: Pointer);
+    procedure EndKeepTextPosition;
     procedure EndUndoUpdate;
     procedure EnsureCaretPositionInsideLines(const ATextPosition: TTextEditorTextPosition);
     procedure FindWords(const AWord: string; const AList: TList; const ACaseSensitive: Boolean; const AWholeWordsOnly: Boolean);
@@ -2592,6 +2595,9 @@ end;
 
 function TCustomTextEditor.GetTextPosition: TTextEditorTextPosition;
 begin
+  if FKeepTextPosition then
+    Exit(FPosition.Text);
+
   Result := ViewToTextPosition(ViewPosition);
 
   FPosition.Text := Result;
@@ -10392,6 +10398,14 @@ begin
   FPosition.Text := AValue;
 
   SetViewPosition(TextToViewPosition(AValue));
+
+  if FKeepTextPosition then
+  begin
+    FPosition.Text := AValue;
+
+    if not (soPastEndOfLine in FScroll.Options) then
+      FPosition.Text.Char := EnsureRange(AValue.Char, 1, FLines.StringLength(AValue.Line) + 1);
+  end;
 end;
 
 procedure TCustomTextEditor.SetRightMargin(const AValue: TTextEditorRightMargin);
@@ -19845,6 +19859,9 @@ begin
     FViewPosition.Column := LValue.Column;
     FViewPosition.Row := LValue.Row;
 
+    if FKeepTextPosition then
+      FPosition.Text := ViewToTextPosition(FViewPosition);
+
     EnsureCursorPositionVisible;
 
     Include(FState.Flags, sfCaretChanged);
@@ -21781,9 +21798,41 @@ begin
   FUndoList.BeginBlock;
 end;
 
+procedure TCustomTextEditor.BeginKeepTextPosition;
+begin
+  if FWordWrap.Active and not FLines.Updating and not FKeepTextPosition then
+  begin
+    FPosition.Text := TextPosition;
+    FKeepTextPosition := True;
+  end;
+end;
+
+procedure TCustomTextEditor.EndKeepTextPosition;
+var
+  LTextPosition: TTextEditorTextPosition;
+begin
+  if not FKeepTextPosition then
+    Exit;
+
+  FKeepTextPosition := False;
+  LTextPosition := FPosition.Text;
+
+  if LTextPosition.Line < FLines.Count then
+  begin
+    if not (soPastEndOfLine in FScroll.Options) then
+      LTextPosition.Char := Min(LTextPosition.Char, FLines.StringLength(LTextPosition.Line) + 1);
+
+    TextPosition := LTextPosition;
+  end
+  else
+  if soPastEndOfFileMarker in FScroll.Options then
+    TextPosition := LTextPosition;
+end;
+
 procedure TCustomTextEditor.BeginUpdate;
 begin
   IncPaintLock;
+  BeginKeepTextPosition;
 
   if not FLines.Updating and not FUndoList.InsideUndoBlock then
   begin
@@ -21802,6 +21851,7 @@ begin
   FUndoRedoStructureChange := False;
 
   IncPaintLock;
+  BeginKeepTextPosition;
 
   if not FLines.Updating and not FUndoList.InsideUndoBlock then
     CreateCollapsedBackup;
@@ -21819,7 +21869,12 @@ begin
   DecPaintLock;
 
   if FLines.Updating or FUndoList.InsideUndoBlock then
+  begin
+    if not FLines.Updating then
+      FKeepTextPosition := False;
+
     Exit;
+  end;
 
   if FSyncEdit.Visible then
     DoSyncEdit;
@@ -21857,6 +21912,7 @@ begin
   end;
 
   ClampPositionsToDocument;
+  EndKeepTextPosition;
 
   EnsureCursorPositionVisible;
   ScanMatchingPair;
@@ -23065,6 +23121,7 @@ begin
 
     InitCodeFolding;
     RestoreCollapsedBackup;
+    EndKeepTextPosition;
 
     EnsureCursorPositionVisible;
     ScanMatchingPair;
@@ -23076,7 +23133,10 @@ begin
     DoChange;
 
     Invalidate;
-  end;
+  end
+  else
+  if not FLines.Updating then
+    FKeepTextPosition := False;
 end;
 
 procedure TCustomTextEditor.EnsureCursorPositionVisible(const AForceToMiddle: Boolean = False; const AEvenIfVisible: Boolean = False);

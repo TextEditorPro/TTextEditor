@@ -69,7 +69,7 @@ The old version can be found at https://github.com/TextEditorPro/TTextEditor-Leg
 
 ## Supports
 
-- AlphaSkins (native) - https://www.alphaskins.com/
+- AlphaSkins (native) 
 - BaseNcoding - https://github.com/Xor-el/BaseNcodingPascal
 - Hunspell - http://hunspell.github.io/
 - Language Server Protocol (LSP) - https://github.com/rickard67/LSP-Pascal-Library
@@ -79,7 +79,7 @@ The old version can be found at https://github.com/TextEditorPro/TTextEditor-Leg
 - VCL: [TextEditor.Defines.inc](https://github.com/TextEditorPro/TTextEditor/blob/main/Source/TextEditor.Defines.inc)
 - FMX: [TextEditor.Defines.inc](https://github.com/TextEditorPro/TTextEditor/blob/main/Source/FMX/FMX.TextEditor.Defines.inc)
 
-## Job offers
+## Connect
 
 https://www.linkedin.com/in/lassemarkusrautiainen/
 
